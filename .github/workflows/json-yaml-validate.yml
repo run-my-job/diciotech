@@ -1,14 +1,5 @@
 name: json-yaml-validate
-on:
-  push:
-    branches:
-      - main
-    paths:
-      - "_data/**"
-  pull_request:
-    paths:
-      - "_data/**"
-  workflow_dispatch:
+on: push
 
 permissions:
   contents: read
@@ -16,7 +7,7 @@ permissions:
 
 jobs:
   json-yaml-validate:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4.2.2
 

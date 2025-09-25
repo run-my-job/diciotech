@@ -1,16 +1,9 @@
 name: Prettier
 
-on:
-  pull_request:
-    branches:
-      - main
-  push:
-    branches:
-      - main
-
+on: push
 jobs:
   format:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     permissions:
       contents: write
@@ -23,7 +16,8 @@ jobs:
         uses: actions/setup-node@v4
 
       - name: Install Prettier
-        run: npm install --save-dev --save-exact prettier @shopify/prettier-plugin-liquid
+        run: npm install --save-dev --save-exact prettier 
+          @shopify/prettier-plugin-liquid
 
       - name: Prettier check
         id: prettier
@@ -48,8 +42,11 @@ jobs:
           retention-days: 7
 
       - name: Dispatch information to repository
-        if: ${{ failure() && steps.prettier.conclusion == 'failure' && github.event_name == 'pull_request' }}
+        if: ${{ failure() && steps.prettier.conclusion == 'failure' && 
+          github.event_name == 'pull_request' }}
         uses: peter-evans/repository-dispatch@v2
         with:
           event-type: prettier-failed-on-pr
-          client-payload: '{"pr_number": "${{ github.event.number }}", "artifact_url": "${{ steps.artifact-upload.outputs.artifact-url }}", "run_id": "${{ github.run_id }}"}'
+          client-payload: '{"pr_number": "${{ github.event.number }}", "artifact_url":
+            "${{ steps.artifact-upload.outputs.artifact-url }}", "run_id": "${{ github.run_id
+            }}"}'

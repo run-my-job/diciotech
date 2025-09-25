@@ -1,21 +1,10 @@
 name: Sort data files
 
-on:
-  push:
-    branches:
-      - main
-    paths:
-      - "_data/**"
-
-  pull_request:
-    paths:
-      - "_data/**"
-
-  workflow_dispatch:
+on: push
 
 jobs:
   sort-data:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     permissions:
       contents: write

@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   check-linked-issue:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     steps:
       - name: Check if PR has linked issue
